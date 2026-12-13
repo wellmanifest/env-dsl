@@ -465,26 +465,27 @@ def command_self_test() -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
-    for cmd, help_text in (
-        ("validate", "validate Env DSL documents"),
-        ("merge", "validate and merge an explicit environment chain"),
-        ("evaluate", "validate, layer and evaluate portable equations"),
-    ):
-        sub = subparsers.add_parser(cmd, help=help_text)
+    for cmd in ("validate", "merge", "evaluate"):
+        sub = subparsers.add_parser(cmd, help=f"{cmd} Env DSL documents")
         sub.add_argument("paths", nargs="+", type=Path)
-    subparsers.add_parser("self-test", help="run an embedded deterministic smoke test")
+    subparsers.add_parser("self-test", help="run embedded smoke test")
+    lyr = subparsers.add_parser("layers", help="check validation-layer contract")
+    lyr.add_argument("--audit", action="store_true")
+    lyr.add_argument("--format", choices=("text", "json"), default="text")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    arguments = build_parser().parse_args(argv)
-    if arguments.command == "validate":
-        return command_validate(arguments.paths)
-    if arguments.command == "merge":
-        return command_merge(arguments.paths)
-    if arguments.command == "evaluate":
-        return command_evaluate(arguments.paths)
-    return command_self_test()
+    args = build_parser().parse_args(argv)
+    if args.command == "layers":
+        from env_dsl_layers import command_layers
+
+        root = Path(__file__).resolve().parents[1]
+        return command_layers(root, audit=args.audit, fmt=args.format)
+    if args.command == "self-test":
+        return command_self_test()
+    fn = command_validate if args.command == "validate" else command_merge
+    return (command_evaluate if args.command == "evaluate" else fn)(args.paths)
 
 
 if __name__ == "__main__":

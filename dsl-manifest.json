@@ -47,9 +47,19 @@
       "digest": "sha256:82e2ece7b6fe036fbcfeddd93d2c65191b8f9d58096cf5325f03c7a90722cc9e"
     },
     {
+      "path": "spec/validation-layers.json",
+      "role": "profile",
+      "digest": "sha256:90328fab6a9b8e6a50961283c5b316f1efe658bb78a113d35af7019bf032cc41"
+    },
+    {
       "path": "tests/env_dsl_check.py",
       "role": "parser-contract",
-      "digest": "sha256:4ab83c91e344eb27d1111a3f825e457bc5d71cae1e021f78377ffe014921db99"
+      "digest": "sha256:0e0d12cd0e4d3d06ed8d0bb0876bd8dc4157735d0e433b62ed0479df972a118d"
+    },
+    {
+      "path": "tests/env_dsl_layers.py",
+      "role": "parser-contract",
+      "digest": "sha256:34ec2f677b6bbafcd4748e6605b09e0cbe65a42fa3031218cc799a79c7fb4ac2"
     },
     {
       "path": "tests/env_dsl_expr.py",
@@ -65,6 +75,11 @@
       "path": "tests/test_env_dsl.py",
       "role": "parser-contract",
       "digest": "sha256:41714fd05e6edcb2698d3ea53a6870edbf36dccf45b02fe2ddb19bf5d8c480b1"
+    },
+    {
+      "path": "tests/test_env_dsl_layers.py",
+      "role": "parser-contract",
+      "digest": "sha256:930446bb00b8170ecea744a0cf8a5cf6e1983a07b8b0b53a72f9b9d4669cedc8"
     },
     {
       "path": "examples/valid/dsl-check.env",
@@ -193,6 +208,7 @@
       "python3 tests/env_dsl_check.py validate examples/valid/dsl-check.env",
       "python3 tests/env_dsl_check.py evaluate examples/valid/dsl-check.env",
       "python3 tests/env_dsl_check.py self-test",
+      "python3 tests/env_dsl_check.py layers --audit",
       "python3 -m unittest discover -s tests -p 'test_*.py'",
       "python3 tests/env_dsl_check.py validate examples/valid/subllm-credential-strategies.env",
       "python3 tests/env_dsl_check.py evaluate examples/valid/subllm-credential-strategies.env"
@@ -220,11 +236,15 @@
         "standard": "wellmanifest.dsl",
         "version": "0.1.0-dev",
         "repository": "https://github.com/wellmanifest/dsl",
-        "revision": "b7d0595c95e5abbb48ebfdbdae0bc6d43c6f82f4",
+        "revision": "98e2be012194840a458ecaa46c2bd6e9b5f9e006",
         "contracts": [
           {
             "ref": "https://wellmanifest.dev/schemas/dsl-manifest/v1",
-            "digest": "sha256:34d356b76bbd483372df84bb986e15bb84e9c1f8b11b7dc9e3a6c7276c85ed13"
+            "digest": "sha256:d128a2cab0459fab91788a062875242dc5cfd62fd9f37cab49c8adb42b28901d"
+          },
+          {
+            "ref": "https://wellmanifest.dev/schemas/dsl/validation-layers.v1.json",
+            "digest": "sha256:30abae9e2a51e2a4380311eabc8e363762fde55900ce06c768c950e0858b4ff1"
           }
         ]
       }

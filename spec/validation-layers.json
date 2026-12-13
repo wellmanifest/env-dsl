@@ -1,0 +1,127 @@
+{
+  "schema": "wellmanifest.dsl/validation-layers/v1",
+  "layers": [
+    {
+      "id": "L2",
+      "order": 2,
+      "proves": "every Env DSL line satisfies strict UTF-8, LF ending, printable ASCII comment, and SNAKE_CASE=value assignment syntax",
+      "rules": [
+        {
+          "id": "ENV-SYNTAX-001",
+          "severity": "error",
+          "proves": "malformed line endings, BOM, missing final LF, invalid variable names, or unreadable non-regular inputs fail closed",
+          "remediation": "Use LF line endings, valid uppercase SNAKE_CASE names with printable non-space ASCII values, and rerun python3 tests/env_dsl_check.py validate",
+          "checker": "parse_text",
+          "fixtures": {
+            "accept": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nPORT=8080\n"
+            },
+            "reject": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nbad_name=1\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "order": 3,
+      "proves": "every parsed record respects reserved header order, duplicate-name rejection, quote prohibition, and host/interpolation limits",
+      "rules": [
+        {
+          "id": "ENV-SEMANTIC-001",
+          "severity": "error",
+          "proves": "duplicate assignments, invalid header sequences, shell interpolation, quotes, and host evaluators fail closed",
+          "remediation": "Declare ENV_DSL_VERSION, ENV_DSL_NAMESPACE, ENV_DSL_ENVIRONMENT cleanly without quotes or interpolation and rerun validate",
+          "checker": "parse_text",
+          "fixtures": {
+            "accept": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nSERVICE_NAME=gateway\n"
+            },
+            "reject": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nHOME_DIR=${HOME}\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "order": 4,
+      "proves": "every environment inheritance chain starts with BASE and links each child explicitly through ENV_DSL_EXTENDS",
+      "rules": [
+        {
+          "id": "ENV-LAYER-001",
+          "severity": "error",
+          "proves": "missing BASE root, duplicate environments, mismatched namespace/version, or broken parent links fail closed during merge",
+          "remediation": "Order the chain starting from BASE and set ENV_DSL_EXTENDS to the immediate preceding environment before rerunning merge",
+          "checker": "merge_documents",
+          "fixtures": {
+            "accept": {
+              "documents": [
+                "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nPORT=8080\n",
+                "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=PROD\nENV_DSL_EXTENDS=BASE\nPORT=9090\n"
+              ]
+            },
+            "reject": {
+              "documents": [
+                "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nPORT=8080\n",
+                "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=PROD\nENV_DSL_EXTENDS=STAGING\nPORT=9090\n"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "order": 5,
+      "proves": "portable equations and conditions are acyclic, well-typed, bounded, and reference only defined symbols",
+      "rules": [
+        {
+          "id": "ENV-EXPRESSION-001",
+          "severity": "error",
+          "proves": "undefined references, cyclic equations, type mismatches, division by zero, and operator overflow fail closed",
+          "remediation": "Define all referenced @NAME targets, remove dependency cycles, and keep expressions within portable bounds before evaluate",
+          "checker": "evaluate_constants",
+          "fixtures": {
+            "accept": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nLIMIT=3\nDOUBLE_EXPRESSION=@LIMIT*2\nREADY_CONDITION=@DOUBLE_EXPRESSION==6\n"
+            },
+            "reject": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nBROKEN_EXPRESSION=@MISSING+1\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "order": 6,
+      "proves": "secret key names, embedded credential prefixes, tokens, JWTs, and URL passwords are blocked before emission",
+      "rules": [
+        {
+          "id": "ENV-SECURITY-001",
+          "severity": "critical",
+          "proves": "any secret variable name or credential token literal fails closed with critical severity",
+          "remediation": "Remove credential material and secret names from portable Env DSL configuration files immediately",
+          "checker": "parse_text",
+          "fixtures": {
+            "accept": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nSERVICE_NAME=gateway\n"
+            },
+            "reject": {
+              "document": "ENV_DSL_VERSION=1\nENV_DSL_NAMESPACE=APP\nENV_DSL_ENVIRONMENT=BASE\nAPI_KEY=demo-value\n"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "missingLayers": {
+      "L0": "Env DSL is a flat line-oriented .env text format without an outer container envelope; UTF-8, LF, and assignment syntax are proved directly at L2.",
+      "L1": "Env DSL documents declare no multi-artifact manifest URI or reference table; reserved header identity and namespace consistency are proved at L3 and L4."
+    }
+  }
+}
