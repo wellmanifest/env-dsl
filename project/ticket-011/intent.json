@@ -1,0 +1,93 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-011",
+  "summary": "Adopt wellmanifest validation layers contract in env-dsl",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-011/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json",
+    "spec/validation-layers.json",
+    "tests/env_dsl_check.py",
+    "tests/env_dsl_layers.py",
+    "tests/test_env_dsl_layers.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "db32214ecf9657a2bd534f4c0a3e88f6f2f47d75",
+    "targetBranch": "main",
+    "outcome": "env-dsl declares spec/validation-layers.json (L2-L6 rules with L0-L1 missing-layer rationales), runs deterministic emitted-code audit via tests/env_dsl_check.py layers --audit, and pins validation-layers.v1.json in dsl-manifest.json.",
+    "nonGoals": [
+      "Change Env DSL syntax, expression evaluator semantics, or existing diagnostic codes",
+      "Modify CI workflow files outside the integration workstream"
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 35,
+    "budgets": {
+      "maxImplementationFiles": 9,
+      "maxAffectedComponents": 3,
+      "maxPublicInterfaceChanges": 2,
+      "maxRuntimeDependencies": 2
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add a dedicated stdlib-only layer checker module (tests/env_dsl_layers.py) and registry (spec/validation-layers.json), wire a compact `layers` subcommand into tests/env_dsl_check.py while respecting the <500 line budget per module, and verify via unittest discovery.",
+      "components": [
+        {
+          "name": "layer-contract",
+          "paths": [
+            "spec/validation-layers.json",
+            "dsl-manifest.json"
+          ]
+        },
+        {
+          "name": "layer-checker-tests",
+          "paths": [
+            "tests/env_dsl_check.py",
+            "tests/env_dsl_layers.py",
+            "tests/test_env_dsl_layers.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add spec/validation-layers.json and `tests/env_dsl_check.py layers [--audit] [--format text|json]`",
+        "Pin validation-layers.v1.json contract and SHA-256 digests in dsl-manifest.json"
+      ],
+      "dataChanges": [
+        "Register ENV-SYNTAX-001, ENV-SEMANTIC-001, ENV-LAYER-001, ENV-EXPRESSION-001, and ENV-SECURITY-001 in spec/validation-layers.json"
+      ],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Remove spec/validation-layers.json, tests/env_dsl_layers.py, tests/test_env_dsl_layers.py, and restore dsl-manifest.json and tests/env_dsl_check.py to db32214."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 tests/env_dsl_check.py layers --audit",
+          "python3 -m unittest discover -s tests -v",
+          "python3 <wellmanifest/dsl@98e2be0>/src/dsl_check.py validate --root . dsl-manifest.json",
+          "bash project/governance-check.sh --base origin/main"
+        ],
+        "evidence": "All layer checks, emitted-code audit (5/5, debt=0, unexpected=0), unit tests, DSL manifest check, and governance gate pass cleanly."
+      }
+    ]
+  }
+}
