@@ -1,5 +1,5 @@
 {
-  "$schema": "https://wellmanifest.dev/schemas/dsl-manifest/v1",
+  "$schema": "https://wellmanifest.com/schemas/dsl-manifest/v1",
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.env",
   "name": "Wellmanifest Env DSL",
@@ -79,7 +79,7 @@
     {
       "path": "tests/test_env_dsl_layers.py",
       "role": "parser-contract",
-      "digest": "sha256:930446bb00b8170ecea744a0cf8a5cf6e1983a07b8b0b53a72f9b9d4669cedc8"
+      "digest": "sha256:105e567016d3bbe714fd100b9db8331132efb67409c5e074bd094753c597657a"
     },
     {
       "path": "examples/valid/dsl-check.env",
@@ -135,7 +135,7 @@
   "namespaces": [
     {
       "prefix": "env",
-      "uri": "https://wellmanifest.dev/env/"
+      "uri": "https://wellmanifest.com/env/"
     }
   ],
   "projections": [],
@@ -236,15 +236,15 @@
         "standard": "wellmanifest.dsl",
         "version": "0.1.0-dev",
         "repository": "https://github.com/wellmanifest/dsl",
-        "revision": "98e2be012194840a458ecaa46c2bd6e9b5f9e006",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
         "contracts": [
           {
-            "ref": "https://wellmanifest.dev/schemas/dsl-manifest/v1",
-            "digest": "sha256:d128a2cab0459fab91788a062875242dc5cfd62fd9f37cab49c8adb42b28901d"
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
           },
           {
-            "ref": "https://wellmanifest.dev/schemas/dsl/validation-layers.v1.json",
-            "digest": "sha256:30abae9e2a51e2a4380311eabc8e363762fde55900ce06c768c950e0858b4ff1"
+            "ref": "https://wellmanifest.com/schemas/dsl/validation-layers.v1.json",
+            "digest": "sha256:07830b7e33a6e4d18b0fbdced7def27774f940f0b7bd5e43c1d119813418c82f"
           }
         ]
       }
