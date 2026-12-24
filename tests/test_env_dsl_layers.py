@@ -99,13 +99,13 @@ class EnvDslLayersTests(unittest.TestCase):
         lock_entry = manifest["standardsLock"]["entries"][0]
         self.assertEqual("wellmanifest.dsl", lock_entry["standard"])
         self.assertEqual(
-            "98e2be012194840a458ecaa46c2bd6e9b5f9e006", lock_entry["revision"]
+            "c9b44856168e80a0738342d0551c0f2ff64012c2", lock_entry["revision"]
         )
         contracts = {item["ref"]: item["digest"] for item in lock_entry["contracts"]}
         self.assertEqual(
-            "sha256:30abae9e2a51e2a4380311eabc8e363762fde55900ce06c768c950e0858b4ff1",
+            "sha256:07830b7e33a6e4d18b0fbdced7def27774f940f0b7bd5e43c1d119813418c82f",
             contracts.get(
-                "https://wellmanifest.dev/schemas/dsl/validation-layers.v1.json"
+                "https://wellmanifest.com/schemas/dsl/validation-layers.v1.json"
             ),
         )
 
