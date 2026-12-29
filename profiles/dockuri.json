@@ -41,7 +41,51 @@
         }
       },
       "outputSchema": {
-        "type": "array"
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "version",
+                "namespace",
+                "environment",
+                "extends",
+                "constants"
+              ],
+              "properties": {
+                "path": {"type": "string"},
+                "version": {"type": "string"},
+                "namespace": {"type": "string"},
+                "environment": {"type": "string"},
+                "extends": {"type": ["string", "null"]},
+                "constants": {
+                  "type": "object",
+                  "additionalProperties": {"type": "string"}
+                }
+              }
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["code", "message", "path", "line"],
+                "properties": {
+                  "code": {"type": "string"},
+                  "message": {"type": "string"},
+                  "path": {"type": "string"},
+                  "line": {"type": "integer"}
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -62,7 +106,38 @@
         }
       },
       "outputSchema": {
-        "type": "array"
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["findings"],
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["code", "message", "path"],
+                    "properties": {
+                      "code": {"type": "string"},
+                      "message": {"type": "string"},
+                      "path": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          ]
+        }
       }
     },
     {
