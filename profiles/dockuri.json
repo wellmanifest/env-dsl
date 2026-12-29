@@ -1,0 +1,89 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-env-dsl",
+  "repository": "https://github.com/wellmanifest/env-dsl",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "env_dsl_command_self_test",
+      "name": "env_dsl_command_self_test",
+      "uri": "proc://wellmanifest-env-dsl/conformance/self-test/v1",
+      "desc": "Run the built-in read-only Env DSL conformance self-test suite.",
+      "effects": ["read"],
+      "runtimeRef": "tests/env_dsl_check.py:command_self_test",
+      "tags": ["env-dsl", "conformance", "self-test"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "integer"
+      }
+    },
+    {
+      "id": "env_dsl_parse_text",
+      "name": "env_dsl_parse_text",
+      "uri": "proc://wellmanifest-env-dsl/parse/text/v1",
+      "desc": "Parse Env DSL text and return (document_or_none, diagnostics).",
+      "effects": ["pure"],
+      "runtimeRef": "tests/env_dsl_check.py:parse_text",
+      "tags": ["env-dsl", "parse", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string"},
+          "path": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "env_dsl_check_layers",
+      "name": "env_dsl_check_layers",
+      "uri": "proc://wellmanifest-env-dsl/layers/check/v1",
+      "desc": "Check Env DSL validation layers for a repository root directory.",
+      "effects": ["read"],
+      "runtimeRef": "tests/env_dsl_layers.py:check_layers",
+      "tags": ["env-dsl", "layers", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["root"],
+        "properties": {
+          "root": {"type": "string"},
+          "audit": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "env_dsl_secret_name",
+      "name": "env_dsl_secret_name",
+      "uri": "proc://wellmanifest-env-dsl/secret/check-name/v1",
+      "desc": "Return True if an Env DSL variable name matches secret-bearing naming rules.",
+      "effects": ["pure"],
+      "runtimeRef": "tests/env_dsl_io.py:secret_name",
+      "tags": ["env-dsl", "secret", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "boolean"
+      }
+    }
+  ]
+}
